@@ -61,9 +61,11 @@ uv run jupyter lab
 Cada pasta `cap_XX_<nome>/` segue o mesmo contrato:
 
 - `caderno.ipynb`: bancada interativa no Jupyter para explorar, quebrar e visualizar conceitos.
+- `gabarito.ipynb`: resoluções comentadas dos exercícios do capítulo para conferência após tentar no `caderno.ipynb`.
 - `codigo.py` e `__init__.py`: implementação limpa, tipada e reutilizável pelos capítulos seguintes.
 - `test_cap_XX.py`: testes automatizados em `pytest` garantindo que os tijolos anteriores nunca quebrem.
 
 ### Capítulos disponíveis
 
 - `cap_01_introducao/`: detecção de dispositivo (`cuda`/`mps`/`cpu`), resumo de ambiente, utilitário reutilizável de cronometragem (`medir_tempo`), baseline de hardware (Python puro vs PyTorch CPU/GPU) e geração/plotagem de sinal senoidal com ruído.
+- `cap_02_tensores_basico/`: inspeção de atributos (`shape`, `ndim`, `dtype`, `numel`), comparação real de memória RAM (lista Python vs NumPy vs PyTorch), ponte zero-copy na CPU, hierarquia de dimensões 0D..4D e reduções por eixo (`dim=0` e `dim=1`).
