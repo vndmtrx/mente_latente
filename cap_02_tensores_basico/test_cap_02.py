@@ -1,4 +1,4 @@
-"""Testes automatizados do Capítulo 02: Tensores no PyTorch (e 6 exercícios)."""
+"""Testes automatizados do Capítulo 02: Entendendo os Tensores antes das Redes Neurais (e 6 exercícios)."""
 
 from pathlib import Path
 
@@ -207,9 +207,9 @@ def test_exercicio_06_orcamento_memoria_4d() -> None:
     assert lote_f32.ndim == 4
     assert lote_f32.numel() == 393_216
 
-    bytes_f16 = lote_f16.element_size() * lote_f16.nelement()
-    bytes_f32 = lote_f32.element_size() * lote_f32.nelement()
-    bytes_f64 = lote_f64.element_size() * lote_f64.nelement()
+    bytes_f16 = lote_f16.element_size() * lote_f16.numel()
+    bytes_f32 = lote_f32.element_size() * lote_f32.numel()
+    bytes_f64 = lote_f64.element_size() * lote_f64.numel()
 
     assert bytes_f16 == 786_432
     assert bytes_f32 == 1_572_864

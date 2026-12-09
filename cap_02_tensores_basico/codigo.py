@@ -1,4 +1,4 @@
-"""Capítulo 02: Tensores no PyTorch: Criação, shape e dtype.
+"""Capítulo 02: Entendendo os Tensores antes das Redes Neurais.
 
 Tijolos reutilizáveis pela série Mente Latente:
 - Inspeção padronizada de atributos tensoriais (`descrever_tensor`);
@@ -32,7 +32,7 @@ def descrever_tensor(t: torch.Tensor) -> dict[str, object]:
         "device": str(t.device),
         "numel": t.numel(),
         "element_size_bytes": t.element_size(),
-        "bytes_totais": t.element_size() * t.nelement(),
+        "bytes_totais": t.element_size() * t.numel(),
     }
 
 
@@ -59,7 +59,7 @@ def comparar_memoria_1d(n: int = 100_000) -> dict[str, object]:
     t_pt = torch.arange(n, dtype=torch.float32)
 
     bytes_np = int(arr_np.nbytes)
-    bytes_pt = int(t_pt.element_size() * t_pt.nelement())
+    bytes_pt = int(t_pt.element_size() * t_pt.numel())
 
     return {
         "n": n,
